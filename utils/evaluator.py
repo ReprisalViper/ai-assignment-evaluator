@@ -19,7 +19,7 @@ def evaluate_submission_with_ai(criteria, instructions_text, submission_text):
     if not api_key:
         return {"error": "OPENAI_API_KEY is not set."}
 
-    client = OpenAI(api_key=api_key)
+    client = OpenAI()
 
     prompt = f"""
 You are a strict but fair academic evaluator.

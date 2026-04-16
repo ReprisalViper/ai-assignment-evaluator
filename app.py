@@ -80,12 +80,12 @@ if analyze_clicked:
             rubric_result = parse_rubric_with_ai(st.session_state["rubric_text"])
             st.session_state["rubric_result"] = rubric_result
 
-        if "criteria" in rubric_result:
-            st.success("Rubric analyzed successfully.")
-        else:
-            st.error("Rubric analysis failed.")
-            if "error" in rubric_result:
-                st.write(rubric_result["error"])
+    if "criteria" in rubric_result:
+        st.success("Rubric analyzed successfully.")
+    else:
+        st.error("Rubric analysis failed.")
+
+        st.write(rubric_result)  # <-- ADD THIS
 
 # -----------------------------
 # Show rubric criteria summary only
